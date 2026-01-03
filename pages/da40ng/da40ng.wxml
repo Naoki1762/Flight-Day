@@ -1,0 +1,271 @@
+<!--pages/da40ng/da40ng.wxml-->
+<view class="container">
+  <!-- 飞机选择 (单发 - 4x3布局) -->
+  <view class="card aircraft-card">
+    <view style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12rpx;">
+      <view 
+        class="aircraft-btn {{selectedAircraft === item ? 'active' : ''}}"
+        wx:for="{{aircrafts}}"
+        wx:key="*this"
+        bindtap="selectAircraft"
+        data-aircraft="{{item}}"
+        style="width: calc(25% - 12rpx); text-align: center;"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 飞机重量信息卡片 -->
+  <view class="card">
+    <view class="weight-info-row" style="display: flex; justify-content: space-around; padding: 16rpx 0; margin-bottom: 8rpx;">
+      <view style="text-align: center;">
+        <text style="font-size: 24rpx; color: #6B7280;">飞机结构重量</text>
+        <view style="font-size: 32rpx; font-weight: 600; color: #1F2937;">{{aircraftData.emptyWeight}} kg</view>
+      </view>
+      <view style="text-align: center;">
+        <text style="font-size: 24rpx; color: #6B7280;">飞机基本重量</text>
+        <view style="font-size: 32rpx; font-weight: 600; color: #2563EB;">{{basicWeight}} kg</view>
+      </view>
+    </view>
+    <view class="weight-info-row" style="display: flex; justify-content: space-around; padding: 16rpx 0;">
+      <view style="text-align: center;">
+        <text style="font-size: 24rpx; color: #6B7280;">最大起飞全重</text>
+        <view style="font-size: 32rpx; font-weight: 600; color: #1F2937;">1310 kg</view>
+      </view>
+      <view style="text-align: center;">
+        <text style="font-size: 24rpx; color: #6B7280;">最大着陆全重</text>
+        <view style="font-size: 32rpx; font-weight: 600; color: #1F2937;">1280 kg</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 性能计算卡片 -->
+  <view class="card">
+    <view class="section-title" style="text-align: center;">性能计算</view>
+    
+    <view class="input-group">
+      <view class="label">机场高度/标高</view>
+      <view class="airport-grid">
+        <view 
+          class="airport-option {{selectedAirport === item.code ? 'selected' : ''}}"
+          wx:for="{{airports}}"
+          wx:key="code"
+          bindtap="selectAirport"
+          data-code="{{item.code}}"
+        >
+          <text>{{item.elevation}}m ({{item.code}})</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="input-group">
+      <view class="label">当前气温 (°C)</view>
+      <input 
+        class="modern-input" 
+        type="digit"
+        placeholder="输入气温..." 
+        value="{{temperature}}"
+        bindinput="onTempInput"
+      />
+    </view>
+
+    <view class="btn btn-primary full-width" bindtap="calculateDistance" style="margin-top: 20rpx; height: 88rpx; line-height: 88rpx; font-size: 32rpx;">
+      <text>计算起降距离</text>
+    </view>
+
+    <!-- 结果展示 -->
+    <view class="result-box" wx:if="{{showDistanceResult}}">
+      <view class="result-title">起飞距离</view>
+      <view class="result-item">
+        <text class="result-label">地面滑跑:</text>
+        <text class="result-value">{{takeoffRoll}} 米</text>
+      </view>
+      <view class="result-item">
+        <text class="result-label">越障15米:</text>
+        <text class="result-value">{{takeoffDistance}} 米</text>
+      </view>
+      
+      <view class="divider-dashed"></view>
+      
+      <view class="result-title">着陆距离</view>
+      <view class="result-item">
+        <text class="result-label">地面滑跑:</text>
+        <text class="result-value">{{landingRoll}} 米</text>
+      </view>
+      <view class="result-item">
+        <text class="result-label">越障15米:</text>
+        <text class="result-value">{{landingDistance}} 米</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 载重平衡卡片 -->
+  <view class="card table-card">
+    <view class="section-title" style="text-align: center;">载重平衡表</view>
+    
+    <view class="weight-table">
+      <!-- 表头 -->
+      <view class="table-header">
+        <view class="table-cell cell-name">项目 (Item)</view>
+        <view class="table-cell cell-mass">Mass [kg]</view>
+        <view class="table-cell cell-moment">Moment [kg m]</view>
+      </view>
+
+      <!-- 1. 空机重 -->
+      <view class="table-row">
+        <view class="table-cell cell-name"><text class="row-index">1.</text>空机重</view>
+        <view class="table-cell cell-mass">{{aircraftData.emptyWeight}}</view>
+        <view class="table-cell cell-moment">{{aircraftData.emptyMoment}}</view>
+      </view>
+
+      <!-- 2. 前座 -->
+      <view class="table-row">
+        <view class="table-cell cell-name">
+          <text class="row-index">2.</text>
+          <view class="cell-col">
+            <text>前座位</text>
+          </view>
+        </view>
+        <view class="table-cell cell-mass input-cell">
+           <input type="digit" value="{{frontSeat}}" bindinput="onFrontSeatInput" placeholder="0"/>
+        </view>
+        <view class="table-cell cell-moment">{{frontSeatMoment}}</view>
+      </view>
+
+      <!-- 3. 后座 -->
+      <view class="table-row">
+        <view class="table-cell cell-name">
+          <text class="row-index">3.</text>
+          <view class="cell-col">
+            <text>后座位</text>
+          </view>
+        </view>
+        <view class="table-cell cell-mass input-cell">
+          <input type="digit" value="{{rearSeat}}" bindinput="onRearSeatInput" placeholder="0"/>
+        </view>
+        <view class="table-cell cell-moment">{{rearSeatMoment}}</view>
+      </view>
+
+      <!-- 4. 标准行李 -->
+      <view class="table-row">
+        <view class="table-cell cell-name">
+          <text class="row-index">4.</text>
+          <view class="cell-col">
+            <text>标准行李舱</text>
+          </view>
+        </view>
+        <view class="table-cell cell-mass input-cell">
+          <input type="digit" value="{{stdBaggage}}" bindinput="onStdBaggageInput" placeholder="0"/>
+        </view>
+        <view class="table-cell cell-moment">{{stdBaggageMoment}}</view>
+      </view>
+
+      <!-- 5. 行李管道 -->
+      <view class="table-row">
+        <view class="table-cell cell-name">
+          <text class="row-index">5.</text>
+          <view class="cell-col">
+            <text>行李管道</text>
+          </view>
+        </view>
+        <view class="table-cell cell-mass input-cell">
+          <input type="digit" value="{{baggageTube}}" bindinput="onBaggageTubeInput" placeholder="0"/>
+        </view>
+        <view class="table-cell cell-moment">{{baggageTubeMoment}}</view>
+      </view>
+
+      <!-- 6. 短程行李 -->
+      <view class="table-row">
+        <view class="table-cell cell-name">
+          <text class="row-index">6.</text>
+          <view class="cell-col">
+            <text>短程行李舱</text>
+          </view>
+        </view>
+        <view class="table-cell cell-mass input-cell">
+          <input type="digit" value="{{shortBaggage}}" bindinput="onShortBaggageInput" placeholder="0"/>
+        </view>
+        <view class="table-cell cell-moment">{{shortBaggageMoment}}</view>
+      </view>
+      
+      <!-- 7. 延伸行李(前) -->
+      <view class="table-row">
+        <view class="table-cell cell-name">
+          <text class="row-index">7.</text>
+          <view class="cell-col">
+            <text>延伸行李(前)</text>
+          </view>
+        </view>
+        <view class="table-cell cell-mass input-cell">
+          <input type="digit" value="{{fwdExtBaggage}}" bindinput="onFwdExtBaggageInput" placeholder="0"/>
+        </view>
+        <view class="table-cell cell-moment">{{fwdExtBaggageMoment}}</view>
+      </view>
+
+       <!-- 8. 延伸行李(后) -->
+      <view class="table-row">
+        <view class="table-cell cell-name">
+          <text class="row-index">8.</text>
+          <view class="cell-col">
+            <text>延伸行李(后)</text>
+          </view>
+        </view>
+        <view class="table-cell cell-mass input-cell">
+          <input type="digit" value="{{aftExtBaggage}}" bindinput="onAftExtBaggageInput" placeholder="0"/>
+        </view>
+        <view class="table-cell cell-moment">{{aftExtBaggageMoment}}</view>
+      </view>
+
+      <!-- 9. ZFW -->
+      <view class="table-row highlight-row">
+        <view class="table-cell cell-name"><text class="row-index">9.</text>零燃油总重</view>
+        <view class="table-cell cell-mass bold">{{zeroFuelWeight}}</view>
+        <view class="table-cell cell-moment bold">{{zeroFuelMoment}}</view>
+      </view>
+
+      <!-- 10. 燃油 -->
+      <view class="table-row">
+        <view class="table-cell cell-name">
+          <text class="row-index">10.</text>
+          <view class="cell-col">
+            <text>燃油</text>
+          </view>
+        </view>
+        <view class="table-cell cell-mass input-cell">
+          <input type="digit" value="{{fuel}}" bindinput="onFuelInput" placeholder="0"/>
+        </view>
+        <view class="table-cell cell-moment">{{fuelMoment}}</view>
+      </view>
+
+      <!-- 11. TOM -->
+      <view class="table-row total-row">
+        <view class="table-cell cell-name"><text class="row-index">11.</text>总重、总力矩</view>
+        <view class="table-cell cell-mass bold">{{totalWeight}}</view>
+        <view class="table-cell cell-moment bold">{{totalMoment}}</view>
+      </view>
+    </view>
+    
+    <!-- 简明结果 -->
+    <view class="cg-summary">
+      <view class="cg-pill" style="color: #DC2626;">ZFW CG: <text class="highlight" style="color: #DC2626;">{{zfwCG}} m</text></view>
+      <view class="cg-pill" style="color: #2563EB;">TOW CG: <text class="highlight" style="color: #2563EB;">{{towCG}} m</text></view>
+    </view>
+  </view>
+
+  <!-- 图表卡片 -->
+  <view class="card">
+    <view class="section-title" style="text-align: center;">重心范围</view>
+    <view class="chart-container" bindtap="viewChart">
+      <canvas canvas-id="cgChart" style="width: 100%; height: {{canvasHeight}}px;"></canvas>
+    </view>
+  </view>
+
+
+  
+  <view class="disclaimer-mini">计算结果仅供参考，请以手册为准</view>
+  
+  <view class="watermark" style="text-align: center; font-size: 22rpx; color: #9CA3AF; padding: 20rpx 0;">
+    作者@Naoki1762
+  </view>
+</view>

@@ -1,0 +1,39 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  
+  <!-- 中队选择区域 -->
+  <view class="section-title" style="text-align: center;">飞行日历</view>
+  <view class="squadron-grid">
+    <view class="squadron-card card" bindtap="navigateToCalendar" data-squadron="一中队" style="justify-content: center;">
+      <text class="card-title" style="text-align: center;">一中队</text>
+    </view>
+    
+    <view class="squadron-card card" bindtap="navigateToCalendar" data-squadron="二中队" style="justify-content: center;">
+      <text class="card-title" style="text-align: center;">二中队</text>
+    </view>
+
+    <view class="squadron-card card" bindtap="navigateToCalendar" data-squadron="三中队" style="justify-content: center;">
+      <text class="card-title" style="text-align: center;">三中队</text>
+    </view>
+  </view>
+
+  <!-- 工具入口 -->
+  <view class="section-title" style="text-align: center;">计算工具</view>
+  <view class="tools-grid">
+    <view class="tool-card card" bindtap="navigateToTaskbook">
+      <text class="tool-icon">📘</text>
+      <text class="tool-name">DA42NG</text>
+      <text class="tool-desc">双发任务书</text>
+    </view>
+    
+    <view class="tool-card card" bindtap="navigateToDA40NG">
+      <text class="tool-icon">📗</text>
+      <text class="tool-name">DA40NG</text>
+      <text class="tool-desc">单发任务书</text>
+    </view>
+  </view>
+  
+  <view class="watermark" style="text-align: center; font-size: 22rpx; color: #9CA3AF; padding: 40rpx 0;">
+    作者@Naoki1762
+  </view>
+</view>

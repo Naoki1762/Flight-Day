@@ -1,0 +1,66 @@
+<!--pages/calendar/calendar.wxml-->
+<view class="container">
+  
+  <!-- 1. 年月标题 (顶部居中) -->
+  <view class="year-month-display">
+    <text>{{currentYear}}年{{currentMonth}}月</text>
+  </view>
+
+  <!-- 2. 操作栏 (上月 / 中队 / 下月+今天) -->
+  <view class="action-bar">
+    <view class="btn-nav" bindtap="prevMonth">上月</view>
+    
+    <view class="squadron-display" bindtap="switchSquadron">
+      <text>{{currentSquadron}} (点击切换)</text>
+    </view>
+    
+    <view class="right-actions">
+      <view class="btn-nav" bindtap="nextMonth">下月</view>
+      <view class="btn-nav ml-20" bindtap="goToday">今天</view>
+    </view>
+  </view>
+
+  <!-- 3. 日历网格 -->
+  <view class="calendar-wrapper" bindtouchstart="touchStart" bindtouchend="touchEnd">
+    <!-- 星期头 -->
+    <view class="week-header">
+      <view class="week-day" wx:for="{{weekDays}}" wx:key="*this">{{item}}</view>
+    </view>
+    
+    <!-- 日期格子 -->
+    <view class="calendar-grid">
+      <view class="day-cell {{item.isCurrentMonth ? '' : 'other-month'}} {{item.statusClass}} {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}}" 
+            wx:for="{{calendarDays}}" 
+            wx:key="dateStr" 
+            bindtap="selectDay" 
+            data-date="{{item.dateStr}}">
+        <view class="cell-content">
+          <text class="day-number">{{item.day}}</text>
+          <view class="status-block {{item.status === '上' || item.status === '下' ? 'blue-bg' : (item.status === '休' ? 'orange-bg' : (item.status === '考' ? 'green-bg' : ''))}}" wx:if="{{item.status && item.isCurrentMonth}}">
+            {{item.status}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. 底部跳转按钮 (按钮+文字各占一半) -->
+  <view class="footer-btn-group card">
+    <view class="btn-primary-blue" bindtap="navigateToTaskbook">DA42NG任务书</view>
+    <view class="btn-text-link" bindtap="navigateToDA40NG">DA40NG任务书</view>
+  </view>
+
+  <!-- 中队切换弹窗 -->
+  <view class="squadron-modal" wx:if="{{showSquadronModal}}" bindtap="closeSquadronModal">
+    <view class="modal-content" catchtap="preventClose">
+      <view class="modal-title">选择中队</view>
+      <view class="modal-option {{currentSquadron === item ? 'active' : ''}}" 
+            wx:for="{{squadrons}}" 
+            wx:key="*this" 
+            bindtap="changeSquadron" 
+            data-squadron="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,83 @@
+<!--pages/da42ng/da42ng.wxml-->
+<view class="container">
+  <!-- 返回按钮和标题 -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text>返回</text>
+    </view>
+    <text class="title">DA42NG距离计算</text>
+  </view>
+
+  <!-- 机场高度选择 -->
+  <view class="card">
+    <view class="section-title">机场高度 (米)</view>
+    <view class="airport-grid">
+      <view 
+        class="airport-option {{selectedAirport === item.code ? 'selected' : ''}}"
+        wx:for="{{airports}}"
+        wx:key="code"
+        bindtap="selectAirport"
+        data-code="{{item.code}}"
+      >
+        <view class="radio-circle {{selectedAirport === item.code ? 'checked' : ''}}">
+          <view class="radio-inner" wx:if="{{selectedAirport === item.code}}"></view>
+        </view>
+        <text>{{item.elevation}} 米 ({{item.code}})</text>
+      </view>
+    </view>
+
+    <!-- 气温输入 -->
+    <view class="section-title" style="margin-top: 40rpx;">气温 (°C)</view>
+    <input 
+      class="temp-input" 
+      type="digit"
+      placeholder="请输入气温" 
+      value="{{temperature}}"
+      bindinput="onTempInput"
+    />
+
+    <!-- 计算按钮 -->
+    <view class="calc-btn" bindtap="calculate">
+      <text>计算距离</text>
+    </view>
+
+    <!-- 计算结果 -->
+    <view class="result-section" wx:if="{{showResult}}">
+      <view class="result-title">起飞距离</view>
+      <view class="result-content">
+        <view class="result-item">
+          <text class="result-label">地面滑跑:</text>
+          <text class="result-value">{{takeoffRoll}} 米</text>
+        </view>
+        <view class="result-item">
+          <text class="result-label">越障15米:</text>
+          <text class="result-value">{{takeoffDistance}} 米</text>
+        </view>
+      </view>
+
+      <view class="result-title" style="margin-top: 20rpx;">着陆距离</view>
+      <view class="result-content">
+        <view class="result-item">
+          <text class="result-label">地面滑跑:</text>
+          <text class="result-value">{{landingRoll}} 米</text>
+        </view>
+        <view class="result-item">
+          <text class="result-label">越障15米:</text>
+          <text class="result-value">{{landingDistance}} 米</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer">
+    <text class="disclaimer-icon">⚠</text>
+    <text class="disclaimer-title">免责声明</text>
+    <text class="disclaimer-text">本软件所生成的计算数据仅供参考使用，不构成任何形式的专业建议或保证。使用者应当独立核算并验证相关数据的准确性，最终数据应以使用者自行计算结果为准。本软件开发者不对因使用本软件所生成数据而产生的任何直接或间接后果承担责任。</text>
+  </view>
+
+  <!-- 页脚 -->
+  <view class="footer">
+    <text>制作人：Naoki1762</text>
+  </view>
+</view>

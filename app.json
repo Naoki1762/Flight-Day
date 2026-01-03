@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/calendar/calendar",
+    "pages/da42ng/da42ng",
+    "pages/da40ng/da40ng",
+    "pages/taskbook/taskbook"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#2979FF",
+    "navigationBarTitleText": "飞行日查询",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,106 @@
+/* pages/index/index.wxss */
+.container {
+  padding: 30rpx;
+  background-color: #F7F8FA;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 24rpx;
+  padding-left: 10rpx;
+}
+
+/* Squadron Grid */
+.squadron-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.squadron-card {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  transition: transform 0.1s;
+}
+
+.squadron-card:active {
+  transform: scale(0.98);
+}
+
+.card-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #E3F2FD;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 24rpx;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 4rpx;
+}
+
+.card-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.card-arrow {
+  color: #D1D5DB;
+  font-size: 32rpx;
+}
+
+/* Tools Grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 20rpx;
+  text-align: center;
+  transition: transform 0.1s;
+}
+
+.tool-card:active {
+  transform: scale(0.98);
+}
+
+.tool-icon {
+  font-size: 48rpx;
+  margin-bottom: 16rpx;
+}
+
+.tool-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8rpx;
+}
+
+.tool-desc {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}

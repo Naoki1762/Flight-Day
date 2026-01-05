@@ -26,5 +26,21 @@ Page({
         wx.navigateTo({
             url: '/pages/da40ng/da40ng'
         });
+    },
+
+    // 小程序转发分享
+    onShareAppMessage() {
+        return {
+            title: '飞行日历',
+            path: '/pages/index/index'
+        };
+    },
+
+    // 分享到朋友圈
+    onShareTimeline() {
+        return {
+            title: '飞行日历',
+            query: ''
+        };
     }
 });

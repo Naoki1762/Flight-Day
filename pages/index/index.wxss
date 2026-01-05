@@ -24,7 +24,7 @@
 .squadron-card {
   display: flex;
   align-items: center;
-  padding: 30rpx;
+  padding: 40rpx 50rpx;
   transition: transform 0.1s;
 }
 

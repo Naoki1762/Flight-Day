@@ -108,7 +108,11 @@
   border: 2rpx solid #2979FF; 
 }
 
-/* 今天：特殊的蓝色填充 */
+/* 今天：加粗边框 */
+.day-cell.today {
+  border: 4rpx solid #2979FF;
+}
+
 /* 非当月日期 (淡化) */
 .other-month .day-number {
   color: #D1D5DB; /* 浅灰 */
